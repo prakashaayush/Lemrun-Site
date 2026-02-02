@@ -1,0 +1,490 @@
+import React, { useState, useEffect, useRef } from "react";
+
+// SEO Head (for Next.js or React Helmet, otherwise ignore)
+const SEOHead = () => (
+  <>
+    <title>Lemrun | Strategic Business Consulting & Global Scaling</title>
+    <meta
+      name="description"
+      content="Lemrun empowers global businesses with elite Indian talent. Managed teams, predictable ROI, and seamless scaling for Sales, Tech, and Finance."
+    />
+    <meta
+      property="og:title"
+      content="Lemrun | Strategic Business Consulting & Global Scaling"
+    />
+    <meta
+      property="og:description"
+      content="Lemrun empowers global businesses with elite Indian talent. Managed teams, predictable ROI, and seamless scaling for Sales, Tech, and Finance."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lemrun.com/" />
+    <meta property="og:image" content="https://lemrun.com/og-image.jpg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </>
+);
+
+const faqData = [
+  {
+    question: "How do you handle the time zone difference?",
+    answer:
+      "We offer flexible shifts. Most of our teams have a 4-5 hour overlap with EST/PST, ensuring seamless daily handovers.",
+  },
+  {
+    question: "What is the typical onboarding time?",
+    answer:
+      "Depending on the complexity, we can usually have a dedicated resource or small team ready to start within 7 to 14 business days.",
+  },
+  {
+    question: "Is there a long-term contract requirement?",
+    answer:
+      "We believe in earning your business every month. We offer flexible monthly retainers as well as project-based milestones.",
+  },
+];
+
+const LemrunLandingPage = () => {
+  const [navOpen, setNavOpen] = useState(false);
+  const [activeFAQ, setActiveFAQ] = useState(null);
+
+  // Scroll reveal effect
+  useEffect(() => {
+    const reveal = () => {
+      document.querySelectorAll(".reveal").forEach((el) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const elementVisible = 150;
+        if (elementTop < windowHeight - elementVisible) {
+          el.classList.add("active");
+        }
+      });
+    };
+    window.addEventListener("scroll", reveal);
+    reveal();
+    return () => window.removeEventListener("scroll", reveal);
+  }, []);
+
+  // Close nav on link click (mobile)
+  const handleNavLinkClick = () => setNavOpen(false);
+
+  // Hamburger keyboard accessibility
+  const hamburgerRef = useRef(null);
+  useEffect(() => {
+    const handler = (e) => {
+      if ((e.key === "Enter" || e.key === " ") && document.activeElement === hamburgerRef.current) {
+        setNavOpen((prev) => !prev);
+      }
+    };
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, []);
+
+  // FAQ toggle
+  const handleFAQClick = (idx) => setActiveFAQ(idx === activeFAQ ? null : idx);
+
+  return (
+    <>
+      <SEOHead />
+      <style>{`
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4facfe 0%, #7e22ce 100%);
+            --accent-blue: #4facfe;
+            --accent-purple: #7e22ce;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #ffffff;
+            --bg-off: #f8fafc;
+            --glass: rgba(255, 255, 255, 0.85);
+            --border: rgba(0, 0, 0, 0.05);
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body, #root { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-main); background: var(--bg-light); margin: 0; }
+        .section { padding: 100px 8%; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .badge {
+            display: inline-block; padding: 6px 16px;
+            background: rgba(79, 172, 254, 0.1); color: var(--accent-blue);
+            border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+            margin-bottom: 1.5rem; text-transform: uppercase;
+        }
+        h2 { font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.2; }
+        .text-gradient {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        header nav {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 8%; z-index: 1000;
+            background: var(--glass); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border); transition: 0.3s;
+        }
+        .logo {
+            font-size: 1.8rem; font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex; list-style: none; gap: 2.5rem;
+            transition: right 0.4s;
+        }
+        .nav-links a {
+            text-decoration: none; color: var(--text-main);
+            font-weight: 600; font-size: 0.95rem; transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-blue); }
+        .hamburger {
+            display: none; cursor: pointer; font-size: 1.5rem;
+        }
+        .hero {
+            height: 95vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding-top: 80px;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(79, 172, 254, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(126, 34, 206, 0.05) 0%, transparent 40%);
+        }
+        .hero-content { max-width: 900px; padding: 0 20px; }
+        .hero h1 { font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 800; margin-bottom: 1.5rem; }
+        .hero p { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2.5rem; }
+        .btn {
+            padding: 1.2rem 2.5rem; border-radius: 12px;
+            text-decoration: none; font-weight: 700; transition: 0.3s;
+            display: inline-block; cursor: pointer; border: none;
+        }
+        .btn-primary {
+            background: var(--primary-gradient); color: white;
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(79, 172, 254, 0.4); }
+        .problem-section { background: var(--bg-off); }
+        .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .pain-points { list-style: none; }
+        .pain-points li {
+            padding: 1rem; background: white; border-radius: 12px;
+            margin-bottom: 1rem; display: flex; align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .pain-points li i { color: #ef4444; margin-right: 15px; }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+        .service-card {
+            background: white; padding: 3rem 2.5rem; border-radius: 24px;
+            border: 1px solid var(--border); transition: 0.4s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px); border-color: var(--accent-blue);
+            box-shadow: var(--shadow);
+        }
+        .service-card i {
+            font-size: 2.5rem; margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .service-card h3 { margin-bottom: 1rem; font-size: 1.4rem; }
+        .service-card ul { list-style: none; color: var(--text-muted); }
+        .service-card ul li { margin-bottom: 0.6rem; font-size: 0.95rem; }
+        .service-card ul li::before { content: "→"; color: var(--accent-blue); margin-right: 8px; }
+        .why-section { background: #0f172a; color: white; }
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; text-align: center; }
+        .why-card h4 { font-size: 1.5rem; margin: 1rem 0; }
+        .why-card p { color: #94a3b8; }
+        .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+        .step { position: relative; text-align: center; }
+        .step-num {
+            width: 50px; height: 50px; background: var(--primary-gradient);
+            color: white; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 1.5rem; font-weight: 800;
+        }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: var(--bg-off); border-radius: 12px; margin-bottom: 1rem; padding: 1.5rem; cursor: pointer; }
+        .faq-question { font-weight: 700; display: flex; justify-content: space-between; }
+        .faq-answer { display: none; margin-top: 1rem; color: var(--text-muted); }
+        .faq-item.active .faq-answer { display: block; }
+        footer { padding: 80px 8% 40px; background: #f1f5f9; text-align: center; }
+        .footer-links { margin: 2rem 0; display: flex; justify-content: center; gap: 2rem; }
+        .footer-links a { text-decoration: none; color: var(--text-muted); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @media (max-width: 992px) {
+            .problem-grid, .why-grid, .process-steps { grid-template-columns: 1fr; }
+            .nav-links {
+                position: fixed; right: -100%; top: 80px; background: white;
+                width: 100%; flex-direction: column; padding: 40px; text-align: center;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1); transition: 0.4s;
+            }
+            .nav-links.open { right: 0; }
+            .hamburger { display: block; }
+        }
+      `}</style>
+      <header>
+        <nav aria-label="Main navigation">
+          <div className="logo">LEMRUN</div>
+          <ul className={`nav-links${navOpen ? " open" : ""}`}>
+            <li>
+              <a href="#home" onClick={handleNavLinkClick}>
+                Home
+              </a>
+            </li>
+            <li>
+              <a href="#services" onClick={handleNavLinkClick}>
+                Services
+              </a>
+            </li>
+            <li>
+              <a href="#why" onClick={handleNavLinkClick}>
+                Why Us
+              </a>
+            </li>
+            <li>
+              <a href="#process" onClick={handleNavLinkClick}>
+                Process
+              </a>
+            </li>
+            <li>
+              <a href="#contact" onClick={handleNavLinkClick}>
+                Contact
+              </a>
+            </li>
+          </ul>
+          <div
+            className="hamburger"
+            aria-label="Open navigation menu"
+            role="button"
+            tabIndex={0}
+            ref={hamburgerRef}
+            onClick={() => setNavOpen((prev) => !prev)}
+          >
+            <i className={`fas ${navOpen ? "fa-times" : "fa-bars"}`}></i>
+          </div>
+        </nav>
+      </header>
+      <main>
+        <section className="hero" id="home">
+          <div className="hero-content">
+            <span className="badge">Global Consulting Partner</span>
+            <h1>
+              Your Global <span className="text-gradient">Growth Engine</span> for Scaling.
+            </h1>
+            <p>
+              We bridge the gap between world-class Indian talent and global business excellence. Managed teams. Predictable ROI. Seamless scaling.
+            </p>
+            <div className="hero-btns">
+              <a href="#contact" className="btn btn-primary">
+                Start Your Free Strategy Audit
+              </a>
+            </div>
+          </div>
+        </section>
+        <section className="section problem-section reveal">
+          <div className="container problem-grid">
+            <div>
+              <span className="badge">The Challenge</span>
+              <h2>
+                Scaling shouldn't be <br />
+                <span className="text-gradient">this hard.</span>
+              </h2>
+              <p>
+                Traditional hiring in the US is expensive, slow, and risky. Managing multiple remote vendors leads to fragmented communication and lost revenue.
+              </p>
+              <ul className="pain-points" style={{ marginTop: "2rem" }}>
+                <li>
+                  <i className="fas fa-times-circle" aria-hidden="true"></i> High local overhead & hiring costs
+                </li>
+                <li>
+                  <i className="fas fa-times-circle" aria-hidden="true"></i> Quality inconsistency in remote freelancing
+                </li>
+                <li>
+                  <i className="fas fa-times-circle" aria-hidden="true"></i> Time-zone management friction
+                </li>
+              </ul>
+            </div>
+            <div
+              style={{
+                background: "linear-gradient(135deg, #4facfe 0%, #7e22ce 100%)",
+                padding: "3rem",
+                borderRadius: "30px",
+                color: "white",
+              }}
+            >
+              <h3>The Lemrun Ecosystem</h3>
+              <p style={{ marginTop: "1rem", color: "rgba(255,255,255,0.9)" }}>
+                We provide a unified, managed ecosystem of specialists across Sales, Tech, and Finance. One partner, total accountability.
+              </p>
+              <div style={{ marginTop: "2rem" }}>
+                <div style={{ display: "flex", gap: 15, marginBottom: "1rem" }}>
+                  <i className="fas fa-check-circle" aria-hidden="true"></i>
+                  <span>60% Average reduction in operational costs.</span>
+                </div>
+                <div style={{ display: "flex", gap: 15 }}>
+                  <i className="fas fa-check-circle" aria-hidden="true"></i>
+                  <span>Dedicated US-based project management.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="section reveal" id="services">
+          <div className="container">
+            <div style={{ textAlign: "center", marginBottom: "4rem" }}>
+              <span className="badge">What we do</span>
+              <h2>Specialized Solutions</h2>
+            </div>
+            <div className="services-grid">
+              <div className="service-card">
+                <i className="fas fa-chart-line" aria-hidden="true"></i>
+                <h3>Sales & Growth</h3>
+                <ul>
+                  <li>Remote SDR/BDR Teams</li>
+                  <li>Qualified Lead Generation</li>
+                  <li>High-Impact Appointment Setting</li>
+                  <li>Advanced CRM Architecture</li>
+                </ul>
+              </div>
+              <div className="service-card">
+                <i className="fas fa-code-branch" aria-hidden="true"></i>
+                <h3>IT & Tech</h3>
+                <ul>
+                  <li>SaaS Backend (Node/Python)</li>
+                  <li>Custom Web/App Development</li>
+                  <li>AI & ML Model Integration</li>
+                  <li>24/7 Cybersecurity Monitoring</li>
+                </ul>
+              </div>
+              <div className="service-card">
+                <i className="fas fa-bezier-curve" aria-hidden="true"></i>
+                <h3>Creative Services</h3>
+                <ul>
+                  <li>Conversion-Focused UI/UX</li>
+                  <li>Professional Video Production</li>
+                  <li>Premium Branding & Identity</li>
+                  <li>Social Media Content Engine</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="section why-section reveal" id="why">
+          <div className="container">
+            <div style={{ textAlign: "center", marginBottom: "4rem" }}>
+              <h2>
+                Why Global Leaders <span className="text-gradient">Choose Lemrun</span>
+              </h2>
+            </div>
+            <div className="why-grid">
+              <div className="why-card">
+                <i className="fas fa-clock" style={{ fontSize: "2rem", color: "var(--accent-blue)" }} aria-hidden="true"></i>
+                <h4>Timezone Alignment</h4>
+                <p>We work while you sleep, or sync with your business hours for real-time collaboration.</p>
+              </div>
+              <div className="why-card">
+                <i className="fas fa-shield-alt" style={{ fontSize: "2rem", color: "var(--accent-blue)" }} aria-hidden="true"></i>
+                <h4>Tier-1 Quality</h4>
+                <p>Access the top 1% of Indian talent trained to US market standards and communication styles.</p>
+              </div>
+              <div className="why-card">
+                <i className="fas fa-rocket" style={{ fontSize: "2rem", color: "var(--accent-blue)" }} aria-hidden="true"></i>
+                <h4>Agile Scalability</h4>
+                <p>Scale your team up or down in 14 days. No long-term hiring liabilities.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="section reveal" id="process">
+          <div className="container">
+            <div style={{ textAlign: "center", marginBottom: "4rem" }}>
+              <span className="badge">Our Framework</span>
+              <h2>How We Deliver Results</h2>
+            </div>
+            <div className="process-steps">
+              <div className="step">
+                <div className="step-num">1</div>
+                <h4>Discovery</h4>
+                <p>We audit your current bottlenecks and growth goals.</p>
+              </div>
+              <div className="step">
+                <div className="step-num">2</div>
+                <h4>Strategy</h4>
+                <p>Building a custom roadmap and team structure.</p>
+              </div>
+              <div className="step">
+                <div className="step-num">3</div>
+                <h4>Deployment</h4>
+                <p>Fast onboarding with dedicated project leads.</p>
+              </div>
+              <div className="step">
+                <div className="step-num">4</div>
+                <h4>Optimize</h4>
+                <p>Weekly data reporting and continuous scaling.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="section reveal" id="faq">
+          <div className="container faq-container">
+            <h2 style={{ textAlign: "center", marginBottom: "3rem" }}>Common Questions</h2>
+            {faqData.map((item, idx) => (
+              <div
+                className={`faq-item${activeFAQ === idx ? " active" : ""}`}
+                key={item.question}
+                onClick={() => handleFAQClick(idx)}
+                tabIndex={0}
+                role="button"
+                aria-expanded={activeFAQ === idx}
+                aria-controls={`faq-answer-${idx}`}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") handleFAQClick(idx);
+                }}
+              >
+                <div className="faq-question">
+                  {item.question} <i className="fas fa-chevron-down" aria-hidden="true"></i>
+                </div>
+                <div
+                  className="faq-answer"
+                  id={`faq-answer-${idx}`}
+                  style={{ display: activeFAQ === idx ? "block" : "none" }}
+                >
+                  {item.answer}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+      <footer id="contact">
+        <div className="container">
+          <div className="logo" style={{ marginBottom: "1.5rem" }}>
+            LEMRUN
+          </div>
+          <p>Empowering global businesses with elite Indian talent.</p>
+          <div className="footer-links">
+            <a href="#" aria-label="LinkedIn">
+              LinkedIn
+            </a>
+            <a href="#" aria-label="Twitter">
+              Twitter
+            </a>
+            <a href="#" aria-label="Contact Support">
+              Contact Support
+            </a>
+          </div>
+          <p style={{ fontSize: "0.8rem", color: "#94a3b8", marginTop: "2rem" }}>
+            &copy; 2026 Lemrun Consulting Group. All Rights Reserved.
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+};
+
+export default LemrunLandingPage;
